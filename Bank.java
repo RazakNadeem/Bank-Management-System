@@ -5,6 +5,7 @@ public class Bank {
     long accountNumber;
     String accountType;
     double balance;
+    double minimumBalance;
 
     Bank(String bankName, int userId, String userName, long accountNumber, String accountType, double balance) {
         this.bankName = bankName;
@@ -34,17 +35,40 @@ public class Bank {
 
         return "Bank Name : " + bankName
                 + "\nUsername : " + userName
-                + "\n Account Number : " + accountNumber
+                + "\nAccount Number : " + accountNumber
                 + "\nAccount Type : " + accountType
-                + "\n Balance : " + balance;
+                + "\nBalance : " + balance;
     }
 
     boolean hasMinimumBalance(double minimumBalance) {
+        this.minimumBalance= minimumBalance;
         boolean res = false;
         if (balance >= minimumBalance) {
             res = true;
         }
         return res;
     }
+    boolean deposit(double amount){
+        if(amount > 0){
+            balance += amount;
+            return true;
+        }
+        else{
+            return false;
+        }
+    }
+    boolean withdraw(double amount){
+        if(amount > 0 && balance > minimumBalance){
+            balance-=amount;
+            return true;
+        } else {
+            return false;
+        }
+
+    }
+    double checkBalance(){
+        return balance;
+    }
+
 
 }
